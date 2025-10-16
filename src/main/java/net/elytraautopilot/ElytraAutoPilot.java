@@ -103,7 +103,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
                     }
                     equipElytra(player);
                 } else {
-                    ItemStack itemStack = ElytraManager.getChestplateSlot(player);
+                    ItemStack itemStack = getChestplateSlot(player);
 
                     if (itemStack.getItem() != Items.ELYTRA) {
                         player.sendMessage(Text.translatable("text." + MODID + ".takeoffFail.noElytraEquipped").formatted(Formatting.RED), true);
@@ -117,7 +117,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
                 }
                 Item itemMain = player.getMainHandStack().getItem();
                 Item itemOff = player.getOffHandStack().getItem();
-                var chestplateSlot = ElytraManager.getChestplateSlot(player);
+                var chestplateSlot = getChestplateSlot(player);
                 Item itemChest = chestplateSlot.getItem();
                 int elytraDamage = chestplateSlot.getMaxDamage() - chestplateSlot.getDamage();
                 if (itemChest != Items.ELYTRA) {
@@ -133,8 +133,8 @@ public class ElytraAutoPilot implements ClientModInitializer {
                     return;
                 }
 
-                World world = player.getWorld();
-                Vec3d clientPos = player.getPos();
+                World world = player.getEntityWorld();
+                Vec3d clientPos = new Vec3d(player.getX(), player.getY(), player.getZ());
                 int l = world.getTopYInclusive();
                 int n = 2;
                 double c = clientPos.getY();
@@ -243,7 +243,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
                     }
                 }
                 else {
-                    Vec3d playerPosition = player.getPos();
+                    Vec3d playerPosition = new Vec3d(player.getX(), player.getY(), player.getZ());
                     double f = (double) argXpos - playerPosition.x;
                     double d = (double) argZpos - playerPosition.z;
                     float targetYaw = MathHelper.wrapDegrees((float) (MathHelper.atan2(d, f) * 57.2957763671875D) - 90.0F);
@@ -338,7 +338,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
             }
 
 
-            altitude = player.getPos().y;
+            altitude = player.getY();
 
             if (player.isTouchingWater() || player.isInLava()) {
                 isflytoActive = false;
@@ -493,7 +493,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
         Vec3d newPosition;
         PlayerEntity player = minecraftClient.player;
         if (player != null && !(minecraftClient.isPaused() && minecraftClient.isInSingleplayer())) {
-            newPosition = player.getPos();
+            newPosition = new Vec3d(player.getX(), player.getY(), player.getZ());
             if (previousPosition == null)
                 previousPosition = newPosition;
 

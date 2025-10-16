@@ -25,21 +25,21 @@ public class KeyBindings {
                 "key." + modid + ".land",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "config." + modid + ".title"
+                KeyBinding.Category.MISC
         );
 
         takeoffBinding = new KeyBinding(
                 "key." + modid + ".takeoff",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_ALT,
-                "config." + modid + ".title"
+                KeyBinding.Category.MISC
         );
 
         configBinding = new KeyBinding(
                 key,
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "config." + modid + ".title"
+                KeyBinding.Category.MISC
         );
 
         KeyBindingHelper.registerKeyBinding(configBinding);
